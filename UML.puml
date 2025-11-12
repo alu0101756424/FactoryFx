@@ -1,0 +1,148 @@
+@startuml
+abstract class factory.UiFactory {
++ {abstract}Listshow createList(List<Producto>)
++ {abstract}GridPane createGridPane(List<Producto>)
++ {abstract}CustomGrid createCustomGrid(List<Producto>,List<Boolean>)
+}
+
+class factory.MobileFactory {
++ Listshow createList(List<Producto>)
++ GridPane createGridPane(List<Producto>)
++ CustomGrid createCustomGrid(List<Producto>,List<Boolean>)
+}
+
+class factory.TabletFactory {
++ Listshow createList(List<Producto>)
++ GridPane createGridPane(List<Producto>)
++ CustomGrid createCustomGrid(List<Producto>,List<Boolean>)
+}
+
+abstract class components.arrayComponentes.list.Listshow {
+}
+class components.arrayComponentes.customgrid.TabletCustomGrid {
+- {static} int NUM_COLS_NORMAL
+- {static} int NUM_ROWS_IN_SPAN
+# Pane createMainContainer()
+# void buildLayout(Pane)
+}
+
+
+class easy.Producto {
+- String nombre
+- String imagen
++ String getNombre()
++ String getImagen()
+}
+
+
+class components.arrayComponentes.list.TabletListshow {
++ void render()
+}
+
+abstract class components.arrayComponentes.customgrid.CustomGrid {
+# {static} String STYLE_GRID_BACKGROUND
+# List<Boolean> featuredStates
++ void render()
+# {abstract}Pane createMainContainer()
+# {abstract}void buildLayout(Pane)
+# void renderEmptyGrid(Pane)
+}
+
+
+class MainApp {
+~ {static} List<Producto> productos
+~ {static} List<Boolean> featuredStates
++ void start(Stage)
++ {static} void main(String[])
+}
+
+
+class components.UiComponent {
+# Pane root
++ Pane getRoot()
++ void render()
+}
+
+
+class components.productCard.ProductCard {
+- {static} String STYLE_CARD_BASE
+- {static} String STYLE_CARD_HOVER
+- {static} String STYLE_CARD_TITLE
+- {static} String STYLE_CARD_SECONDARY
+- {static} String STYLE_CARD_PRICE
+- Producto item
+- boolean isFeatured
+- void buildCardUI(VBox)
+- Node createCardImage()
+}
+
+
+class factory.DesktopFactory {
++ Listshow createList(List<Producto>)
++ GridPane createGridPane(List<Producto>)
++ CustomGrid createCustomGrid(List<Producto>,List<Boolean>)
+}
+
+class components.arrayComponentes.customgrid.DesktopCustomGrid {
+- {static} int NUM_COLS_NORMAL
+- {static} int FEATURED_COL_SPAN
+- {static} int FEATURED_ROW_SPAN
+# Pane createMainContainer()
+# void buildLayout(Pane)
+}
+
+
+class components.arrayComponentes.gridpanel.DesktopGridPane {
++ void render()
+}
+
+class components.arrayComponentes.list.MobileListshow {
++ void render()
+}
+
+class components.arrayComponentes.customgrid.MobileCustomGrid {
+# Pane createMainContainer()
+# void buildLayout(Pane)
+}
+
+class components.arrayComponentes.list.DesktopListshow {
++ void render()
+}
+
+class components.arrayComponentes.gridpanel.MobileGridPane {
++ void render()
+}
+
+abstract class components.arrayComponentes.UiComponentArray {
+# List<Producto> items
++ void setitems(List<Producto>)
+}
+
+
+abstract class components.arrayComponentes.gridpanel.GridPane {
+}
+class components.arrayComponentes.gridpanel.TabletGridPane {
++ void render()
+}
+
+
+
+factory.UiFactory <|-- factory.MobileFactory
+factory.UiFactory <|-- factory.TabletFactory
+components.arrayComponentes.UiComponentArray <|-- components.arrayComponentes.list.Listshow
+components.arrayComponentes.customgrid.CustomGrid <|-- components.arrayComponentes.customgrid.TabletCustomGrid
+components.arrayComponentes.list.Listshow <|-- components.arrayComponentes.list.TabletListshow
+components.arrayComponentes.UiComponentArray <|-- components.arrayComponentes.customgrid.CustomGrid
+javafx.application.Application <|-- MainApp
+components.UiComponent <|-- components.productCard.ProductCard
+factory.UiFactory <|-- factory.DesktopFactory
+components.arrayComponentes.customgrid.CustomGrid <|-- components.arrayComponentes.customgrid.DesktopCustomGrid
+components.arrayComponentes.gridpanel.GridPane <|-- components.arrayComponentes.gridpanel.DesktopGridPane
+components.arrayComponentes.list.Listshow <|-- components.arrayComponentes.list.MobileListshow
+components.arrayComponentes.customgrid.CustomGrid <|-- components.arrayComponentes.customgrid.MobileCustomGrid
+components.arrayComponentes.list.Listshow <|-- components.arrayComponentes.list.DesktopListshow
+components.arrayComponentes.gridpanel.GridPane <|-- components.arrayComponentes.gridpanel.MobileGridPane
+components.UiComponent <|-- components.arrayComponentes.UiComponentArray
+components.arrayComponentes.UiComponentArray <|-- components.arrayComponentes.gridpanel.GridPane
+components.arrayComponentes.gridpanel.GridPane <|-- components.arrayComponentes.gridpanel.TabletGridPane
+@enduml

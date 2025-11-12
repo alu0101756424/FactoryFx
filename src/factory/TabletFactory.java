@@ -2,6 +2,7 @@ package factory;
 
 
 import components.arrayComponentes.customgrid.CustomGrid;
+import components.arrayComponentes.customgrid.DesktopCustomGrid;
 import components.arrayComponentes.customgrid.TabletCustomGrid;
 import components.arrayComponentes.gridpanel.GridPane;
 import components.arrayComponentes.gridpanel.TabletGridPane;
@@ -23,7 +24,7 @@ public class TabletFactory extends UiFactory {
     }
 
     @Override
-    public CustomGrid createCustomGrid(List<Producto> items) {
-        return new TabletCustomGrid(items);
+    public CustomGrid createCustomGrid(List<Producto> items, List<Boolean> featuredStates) {
+        return new TabletCustomGrid(items, featuredStates);
     }
 }

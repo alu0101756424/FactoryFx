@@ -13,8 +13,7 @@ import java.util.List;
 
 public class DesktopListshow extends Listshow {
     public DesktopListshow(List<Producto> items) {
-        super();
-        this.items = items;
+        super(items);
     }
 
     @Override

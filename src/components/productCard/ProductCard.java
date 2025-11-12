@@ -45,7 +45,7 @@ public class ProductCard extends UiComponent{
     private final boolean isFeatured;
 
     public ProductCard(Producto item, boolean isFeatured) {
-        super(); // Llama al constructor de UiComponent
+        super();
         this.item = item;
         this.isFeatured = isFeatured;
 
@@ -55,6 +55,8 @@ public class ProductCard extends UiComponent{
         // 2. Poblarlo con la lógica de construcción
         buildCardUI(cardView);
 
+        // 3. Asignar el VBox poblado al campo 'root' de la clase base
+        this.root = cardView; // <--- ¡ESTA ES LA CORRECCIÓN!
     }
 
     /**

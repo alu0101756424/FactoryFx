@@ -10,8 +10,7 @@ import java.util.List;
 
 public class TabletListshow extends Listshow {
     public TabletListshow(List<Producto> items) {
-        super();
-        this.items = items;
+        super(items);
     }
 
     @Override

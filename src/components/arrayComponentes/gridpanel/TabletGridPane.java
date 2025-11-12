@@ -12,8 +12,7 @@ import java.util.List;
 
 public class TabletGridPane extends GridPane {
     public TabletGridPane(List<Producto> items) {
-        super();
-        this.items = items;
+        super(items);
     }
 
     @Override

@@ -9,8 +9,8 @@ import java.util.List;
 
 public class MobileListshow extends Listshow {
     public MobileListshow(List<Producto> items) {
-        this.items = items;
-    }
+super(items);    }
+
     @Override
     public void render() {
         VBox container = new VBox(10);

@@ -12,8 +12,7 @@ import java.util.List;
 
 public class DesktopGridPane extends GridPane {
     public DesktopGridPane(List<Producto> items) {
-        super();
-        this.items = items;
+        super(items);
     }
 
     @Override

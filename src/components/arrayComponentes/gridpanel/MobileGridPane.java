@@ -12,8 +12,7 @@ import java.util.List;
 
 public class MobileGridPane extends GridPane {
     public MobileGridPane(List<Producto> items) {
-        super();
-        this.items = items;
+        super(items);
     }
 
     @Override

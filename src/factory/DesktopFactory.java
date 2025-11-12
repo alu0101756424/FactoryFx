@@ -22,7 +22,7 @@ public class DesktopFactory extends UiFactory {
     }
 
     @Override
-    public CustomGrid createCustomGrid(List<Producto> items) {
-        return new DesktopCustomGrid(items);
+    public CustomGrid createCustomGrid(List<Producto> items, List<Boolean> featuredStates) {
+        return new DesktopCustomGrid(items, featuredStates);
     }
 }

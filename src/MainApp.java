@@ -1,21 +1,24 @@
 import components.UiComponent;
 import easy.Producto;
+
+import factory.DesktopFactory;
 import factory.MobileFactory;
+import factory.TabletFactory;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import factory.UiFactory;
-import components.arrayComponentes.UiComponentArray;
 
 import java.util.List;
 
 public class MainApp extends Application {
     static List<Producto> productos;
+    static List<Boolean> featuredStates;
     @Override
     public void start(Stage stage) {
-        UiFactory factory = new MobileFactory();
+        UiFactory factory = new DesktopFactory();
 
-        UiComponent list = factory.createCustomGrid(productos);
+        UiComponent list = factory.createCustomGrid(productos, featuredStates);
         list.render();
 
         Scene scene = new Scene(list.getRoot(), 1080, 720);
@@ -38,6 +41,7 @@ public class MainApp extends Application {
         Producto k = new Producto("Producto K", "/easy/resources/K.jpg");
         Producto l = new Producto("Producto L", "/easy/resources/L.jpg");
         productos = List.of(a, b, c, d, e, f, g, h, i, j, k, l);
+        featuredStates = List.of(false, false, true, false, false, false, false, true, false, false, false, false);
         launch();
     }
 }
