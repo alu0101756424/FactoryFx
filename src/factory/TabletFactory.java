@@ -1,12 +1,12 @@
 package factory;
 
 
-import components.customgrid.CustomGrid;
-import components.customgrid.TabletCustomGrid;
-import components.gridpanel.GridPane;
-import components.gridpanel.TabletGridPane;
-import components.list.Listshow;
-import components.list.TabletListshow;
+import components.arrayComponentes.customgrid.CustomGrid;
+import components.arrayComponentes.customgrid.TabletCustomGrid;
+import components.arrayComponentes.gridpanel.GridPane;
+import components.arrayComponentes.gridpanel.TabletGridPane;
+import components.arrayComponentes.list.Listshow;
+import components.arrayComponentes.list.TabletListshow;
 import easy.Producto;
 
 import java.util.List;

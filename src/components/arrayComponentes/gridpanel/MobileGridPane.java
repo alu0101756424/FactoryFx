@@ -1,4 +1,4 @@
-package components.gridpanel;
+package components.arrayComponentes.gridpanel;
 
 import easy.Producto;
 import javafx.geometry.Insets;

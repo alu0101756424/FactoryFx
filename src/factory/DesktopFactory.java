@@ -1,11 +1,11 @@
 package factory;
 
-import components.customgrid.CustomGrid;
-import components.customgrid.DesktopCustomGrid;
-import components.gridpanel.DesktopGridPane;
-import components.gridpanel.GridPane;
-import components.list.DesktopListshow;
-import components.list.Listshow;
+import components.arrayComponentes.customgrid.CustomGrid;
+import components.arrayComponentes.customgrid.DesktopCustomGrid;
+import components.arrayComponentes.gridpanel.DesktopGridPane;
+import components.arrayComponentes.gridpanel.GridPane;
+import components.arrayComponentes.list.DesktopListshow;
+import components.arrayComponentes.list.Listshow;
 import easy.Producto;
 
 import java.util.List;

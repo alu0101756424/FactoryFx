@@ -1,4 +1,4 @@
-package components.list;
+package components.arrayComponentes.list;
 
 import easy.Producto;
 import javafx.scene.layout.VBox;

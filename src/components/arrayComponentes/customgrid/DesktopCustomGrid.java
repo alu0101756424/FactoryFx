@@ -1,4 +1,4 @@
-package components.customgrid;
+package components.arrayComponentes.customgrid;
 
 import easy.Producto;
 import javafx.geometry.Insets;
@@ -19,18 +19,17 @@ import java.util.List;
  *
  * Esta es la única arquitectura que permite "rellenar huecos" (flowing)
  * con elementos que ocupan múltiples celdas (spanning).
- * La lógica de 'VBox de HBox' era demasiado rígida y causaba "saltos de línea".
+ * La lógica de 'VBox de HBox' era demasiado rígida.
  */
-public class TabletCustomGrid extends CustomGrid {
+public class DesktopCustomGrid extends CustomGrid {
 
     // --- Constantes de Layout ---
-    // Cambiado a 3 columnas para Tablet
-    private static final int NUM_COLS_NORMAL = 3;
+    private static final int NUM_COLS_NORMAL = 6;
 
-    // El índice que dispara el destacado (Item 2 -> índice 1)
-    private static final int FEATURED_ITEM_INDEX = 0;
+    // El índice del item que será el destacado (ele 5 -> índice 4)
+    private static final int FEATURED_ITEM_INDEX = 3;
 
-    // Cuánto ocupa un item destacado (2/3 de ancho -> 2 cols. 2 filas de alto)
+    // Cuánto ocupa un item destacado
     private static final int FEATURED_COL_SPAN = 2;
     private static final int FEATURED_ROW_SPAN = 2;
 
@@ -55,7 +54,7 @@ public class TabletCustomGrid extends CustomGrid {
     private static final String STYLE_CARD_PRICE = "-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #006080;";
 
 
-    public TabletCustomGrid(List<Producto> items) {
+    public DesktopCustomGrid(List<Producto> items) {
         super();
         this.items = items;
     }
@@ -81,7 +80,7 @@ public class TabletCustomGrid extends CustomGrid {
         gridPane.setPadding(new Insets(20));
         gridPane.setStyle(STYLE_GRID_BACKGROUND);
 
-        // --- Configurar las 3 columnas para que sean % (responsive) ---
+        // --- Configurar las 6 columnas para que sean % (responsive) ---
         for (int i = 0; i < NUM_COLS_NORMAL; i++) {
             ColumnConstraints colConst = new ColumnConstraints();
             colConst.setPercentWidth(100.0 / NUM_COLS_NORMAL);
@@ -104,10 +103,6 @@ public class TabletCustomGrid extends CustomGrid {
             Label empty = new Label("No hay platos disponibles");
             empty.setStyle("-fx-font-size: 16px; -fx-text-fill: #666;");
             // ... (resto del código de grid vacío)
-            VBox wrapper = new VBox(empty); // Añadido para que compile
-            wrapper.setAlignment(Pos.CENTER);
-            wrapper.setPadding(new Insets(24));
-            gridPane.add(wrapper, 0, 0);
             return;
         }
 
@@ -123,12 +118,11 @@ public class TabletCustomGrid extends CustomGrid {
 
         while (i < items.size()) {
             // 1. Buscar la siguiente celda libre
-            // Si la celda [row][col] está ocupada, sigue buscando
             while (cellOccupied[row][col]) {
                 col++;
-                if (col >= NUM_COLS_NORMAL) { // Si llegas al final de la fila
+                if (col >= NUM_COLS_NORMAL) {
                     col = 0;
-                    row++; // Baja a la siguiente fila
+                    row++;
                 }
             }
 
@@ -138,17 +132,16 @@ public class TabletCustomGrid extends CustomGrid {
             boolean isFeatured = false;
 
             if (i == FEATURED_ITEM_INDEX) {
-                // Comprobar si el destacado (2x2) cabe donde estamos
+                // Comprobar si el destacado (2x2) cabe en esta fila
                 if (col + FEATURED_COL_SPAN <= NUM_COLS_NORMAL) {
                     colSpan = FEATURED_COL_SPAN;
                     rowSpan = FEATURED_ROW_SPAN;
                     isFeatured = true;
                 } else {
-                    // No cabe (ej: estamos en la col 2 de 3, y necesitamos 2),
-                    // así que marcamos esta celda como "no usable" (ocupada)
-                    // y dejamos que el bucle busque el siguiente hueco.
-                    cellOccupied[row][col] = true;
-                    continue; // Vuelve al paso 1 (buscar celda libre)
+                    // No cabe, saltar al inicio de la siguiente fila
+                    col = 0;
+                    row++;
+                    continue; // Volver al paso 1
                 }
             }
 
@@ -156,10 +149,11 @@ public class TabletCustomGrid extends CustomGrid {
             VBox card = createCard(items.get(i), isFeatured);
             gridPane.add(card, col, row, colSpan, rowSpan);
 
-            // Forzar que la tarjeta crezca para llenar la celda
+            // Forzar que la tarjeta crezca para llenar la celda (especial para GridPane)
             card.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
             GridPane.setFillHeight(card, true);
             GridPane.setFillWidth(card, true);
+
 
             // 4. Marcar las celdas como ocupadas
             for (int r = 0; r < rowSpan; r++) {
@@ -174,7 +168,7 @@ public class TabletCustomGrid extends CustomGrid {
             i++;
         }
 
-        System.out.println("Rendering Tablet (GridPane) COMPLETE");
+        System.out.println("Rendering Desktop (GridPane) COMPLETE");
     }
 
 
@@ -217,6 +211,8 @@ public class TabletCustomGrid extends CustomGrid {
         card.setOnMouseExited(e -> card.setStyle(STYLE_CARD_BASE));
         card.setOnMouseClicked(e -> System.out.println("Clic en: " + item.getNombre()));
 
+        // Importante para GridPane: asegurar que la tarjeta tenga
+        // una altura mínima para que las filas se vean bien.
         card.setMinHeight(150);
 
         return card;

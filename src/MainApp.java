@@ -1,12 +1,11 @@
+import components.UiComponent;
 import easy.Producto;
-import factory.DesktopFactory;
 import factory.MobileFactory;
-import factory.TabletFactory;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import factory.UiFactory;
-import components.UiComponent;
+import components.arrayComponentes.UiComponentArray;
 
 import java.util.List;
 

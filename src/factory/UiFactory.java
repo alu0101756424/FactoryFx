@@ -1,8 +1,8 @@
 package factory;
 
-import components.customgrid.CustomGrid;
-import components.gridpanel.GridPane;
-import components.list.Listshow;
+import components.arrayComponentes.customgrid.CustomGrid;
+import components.arrayComponentes.gridpanel.GridPane;
+import components.arrayComponentes.list.Listshow;
 import easy.Producto;
 
 import java.util.List;
