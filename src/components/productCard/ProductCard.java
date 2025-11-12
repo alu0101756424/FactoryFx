@@ -1,7 +1,6 @@
 package components.productCard;
 
 import components.UiComponent;
-import components.arrayComponentes.UiComponentArray; // Importa la nueva clase base
 import easy.Producto;
 import javafx.geometry.Insets;
 import javafx.scene.Cursor;

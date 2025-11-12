@@ -1,7 +1,6 @@
 package factory;
 
 import components.arrayComponentes.customgrid.CustomGrid;
-import components.arrayComponentes.customgrid.DesktopCustomGrid;
 import components.arrayComponentes.customgrid.MobileCustomGrid;
 import components.arrayComponentes.gridpanel.GridPane;
 import components.arrayComponentes.gridpanel.MobileGridPane;
