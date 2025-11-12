@@ -1,4 +1,8 @@
 package components.gridpanel;
 
-public abstract class GridPane {
+import components.UiComponent;
+
+import javax.swing.*;
+
+public abstract class GridPane extends UiComponent {
 }

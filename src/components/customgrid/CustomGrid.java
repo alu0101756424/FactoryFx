@@ -1,4 +1,6 @@
 package components.customgrid;
 
-public abstract class Customgrid {
+import components.UiComponent;
+
+public abstract class CustomGrid extends UiComponent {
 }
