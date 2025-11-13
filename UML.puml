@@ -57,7 +57,7 @@ class MainApp {
 }
 
 
-class components.UiComponent {
+abstract class components.UiComponent {
 # Pane root
 + Pane getRoot()
 + void render()
