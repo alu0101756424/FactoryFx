@@ -16,7 +16,7 @@ public class MainApp extends Application {
     public void start(Stage stage) {
         UiFactory factory = new DesktopFactory();
 
-        UiComponent list = factory.createCustomGrid(productos, featuredStates);
+        UiComponent list = factory.createList(productos);
         list.render();
 
         Scene scene = new Scene(list.getRoot(), 1080, 720);

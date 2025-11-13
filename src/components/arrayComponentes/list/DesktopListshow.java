@@ -56,7 +56,7 @@ public class DesktopListshow extends Listshow {
             Label name = new Label(item.getNombre());
             name.setStyle("-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #222;");
 
-            Label secondary = new Label(item.toString());
+            Label secondary = new Label();
             secondary.setStyle("-fx-font-size: 12px; -fx-text-fill: #444;");
 
             VBox texts = new VBox(4, name, secondary);
